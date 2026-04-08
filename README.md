@@ -1,73 +1,83 @@
-# React + TypeScript + Vite
+# WASMApps Gallery
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A visual showcase of client-side, WebAssembly-powered developer tools.
 
-Currently, two official plugins are available:
+**Live:** https://cwmat.github.io/wasm-apps-gallery/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+MIT License | Fully Client-Side | No Server Required | Your Data Stays Local
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Apps
 
-## Expanding the ESLint configuration
+| App | What it does |
+|-----|-------------|
+| [WASMark](https://cwmat.github.io/wasmark/) | Markdown editor with live preview and WASM-powered PDF export via Typst |
+| [FrameRipper](https://cwmat.github.io/frame-ripper/) | Extract video frames as PNG/JPG in the browser using FFmpeg.wasm |
+| [GeoForge](https://cwmat.github.io/geo-forge/) | Geospatial file viewer and format converter powered by GDAL WASM |
+| [JSONSurgeon](https://cwmat.github.io/json-surgeon/) | JSON analysis with virtual-scrolling tree view and jq queries via WASM |
+| [GeomForge](https://cwmat.github.io/geom-playground/) | WKT/WKB/GeoJSON geometry visualizer and converter using GEOS WASM |
+| [PixelForge](https://cwmat.github.io/pixel-forge/) | Batch image converter supporting AVIF, JPEG, PNG, and WebP via WASM codecs |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Every app runs entirely in the browser — no server, no accounts, your data never leaves your machine.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Tech Stack
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- React 19 + TypeScript
+- Vite 6
+- Tailwind CSS 4
+- Three.js (floating particle background)
+- Lucide React (icons)
+
+---
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open http://localhost:5173
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start dev server |
+| `npm run build` | Production build to `dist/` |
+| `npm run preview` | Preview production build |
+| `npm run lint` | Run ESLint |
+
+---
+
+## Adding an App
+
+Edit `src/data/apps.ts` and add an entry:
+
+```typescript
+{
+  id: "my-app",
+  name: "MyApp",
+  description: "What it does in one sentence.",
+  url: "https://cwmat.github.io/my-app/",
+  screenshot: "screenshots/my-app.png",
+  tags: ["Tag1", "Tag2"],
+}
 ```
+
+Add a screenshot to `public/screenshots/` (~800px wide, 16:9 aspect ratio).
+
+---
+
+## Deployment
+
+Pushes to `main` auto-deploy to GitHub Pages via the workflow in `.github/workflows/deploy.yml`.
+
+---
+
+## License
+
+MIT
